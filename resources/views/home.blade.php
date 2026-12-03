@@ -7,36 +7,13 @@
         <div class="container">
             <div class="hero-grid">
                 <div>
-                    <p class="kicker"><i class="fa-solid fa-terminal"></i>&nbsp; Pengunduh media berbasis yt-dlp</p>
+                    <p class="kicker"><i class="fa-solid fa-arrow-down"></i>&nbsp; Pengunduh media</p>
                     <h1>Unduh video dari <u>YouTube, TikTok &amp; Instagram</u> atau konversi ke MP3.</h1>
                     <p class="lede">
                         Tempel satu tautan, pilih resolusi atau bitrate yang tersedia, lalu unduh.
-                        Video disatukan dan audio dikonversi otomatis menggunakan FFmpeg.
+                        Semua diproses otomatis di latar belakang.
                     </p>
                 </div>
-
-                <aside class="side-note">
-                    <h4>Status mesin</h4>
-                    <ul>
-                        <li>
-                            <i class="fa-solid fa-gear"></i>
-                            <span>yt-dlp <b>{{ $ytdlpVersion ?? 'tidak terdeteksi' }}</b></span>
-                        </li>
-                        <li>
-                            @if ($ffmpegOk)
-                                <i class="fa-solid fa-circle-check ok"></i>
-                                <span>FFmpeg <b>siap</b> — merge &amp; MP3</span>
-                            @else
-                                <i class="fa-solid fa-circle-xmark off"></i>
-                                <span>FFmpeg <b>tidak ditemukan</b></span>
-                            @endif
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-list-check"></i>
-                            <span>Antrian <b>database</b> aktif</span>
-                        </li>
-                    </ul>
-                </aside>
             </div>
 
             <div class="searchbar">
@@ -120,7 +97,7 @@
                         </div>
                         <div id="pane-audio" class="hidden">
                             <div class="qgrid" id="audio-options"></div>
-                            <p class="help">Audio diambil dari sumber terbaik lalu dikonversi ke MP3 oleh FFmpeg.</p>
+                            <p class="help">Audio diambil dari sumber terbaik lalu dikonversi ke MP3 secara otomatis.</p>
                         </div>
 
                         <div style="margin-top:18px">

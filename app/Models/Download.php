@@ -17,6 +17,7 @@ class Download extends Model
     public const STATUS_CANCELED = 'canceled';
 
     protected $fillable = [
+        'ip_address',
         'url', 'platform', 'media_id', 'title', 'thumbnail', 'duration', 'uploader',
         'kind', 'quality', 'format_id',
         'status', 'progress', 'downloaded_bytes', 'total_bytes', 'speed', 'eta',
@@ -34,7 +35,20 @@ class Download extends Model
         'finished_at' => 'datetime',
     ];
 
-    protected $hidden = ['log'];
+    protected $hidden = ['log', 'ip_address'];
+
+    /**
+     * Batasi query hanya pada unduhan milik sebuah IP.
+     */
+    public function scopeForIp($query, ?string $ip)
+    {
+        return $query->where('ip_address', $ip);
+    }
+
+    public function isOwnedBy(?string $ip): bool
+    {
+        return $ip !== null && $this->ip_address === $ip;
+    }
 
     public function isFinished(): bool
     {

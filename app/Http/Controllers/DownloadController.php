@@ -75,6 +75,7 @@ class DownloadController extends Controller
         }
 
         $download = Download::create([
+            'ip_address' => $request->ip(),
             'url' => $url,
             'platform' => $validated['platform'] ?? YtDlpService::detectPlatform($url),
             'title' => $validated['title'] ?? null,
@@ -101,8 +102,10 @@ class DownloadController extends Controller
     /**
      * Status sebuah unduhan (dipakai untuk polling progres).
      */
-    public function status(Download $download)
+    public function status(Request $request, Download $download)
     {
+        $this->authorizeOwner($request, $download);
+
         return response()->json([
             'ok' => true,
             'data' => $download->toArrayForApi(),
@@ -112,9 +115,9 @@ class DownloadController extends Controller
     /**
      * Kirim daftar unduhan terbaru (untuk memperbarui tabel tanpa reload).
      */
-    public function feed()
+    public function feed(Request $request)
     {
-        $items = Download::latest()->take(15)->get()
+        $items = Download::forIp($request->ip())->latest()->take(15)->get()
             ->map(fn (Download $d) => $d->toArrayForApi());
 
         return response()->json(['ok' => true, 'data' => $items]);
@@ -125,6 +128,8 @@ class DownloadController extends Controller
      */
     public function file(Request $request, Download $download)
     {
+        $this->authorizeOwner($request, $download);
+
         if ($download->status !== Download::STATUS_COMPLETED) {
             abort(404, 'File belum tersedia.');
         }
@@ -150,16 +155,29 @@ class DownloadController extends Controller
     /**
      * Hapus data + file unduhan.
      */
-    public function destroy(Download $download)
+    public function destroy(Request $request, Download $download)
     {
+        $this->authorizeOwner($request, $download);
+
         $this->ytdlp->deleteFiles($download->id);
         $download->delete();
 
-        if (request()->expectsJson()) {
+        if ($request->expectsJson()) {
             return response()->json(['ok' => true]);
         }
 
         return redirect()->route('downloads.index')->with('status', 'Unduhan dihapus.');
+    }
+
+    /**
+     * Pastikan unduhan milik IP pemanggil. Jika bukan, balas 404 agar
+     * keberadaan berkas tidak bocor ke IP lain.
+     */
+    protected function authorizeOwner(Request $request, Download $download): void
+    {
+        if (! $download->isOwnedBy($request->ip())) {
+            abort(404);
+        }
     }
 
     protected function safeName(string $name): string

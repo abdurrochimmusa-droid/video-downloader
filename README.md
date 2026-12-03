@@ -13,6 +13,7 @@ Mesin unduh memakai **yt-dlp** dan **FFmpeg** yang dibundel di folder `bin/`. Un
 - 🗂️ Halaman riwayat unduhan dengan filter status, tombol simpan, dan hapus.
 - ⚙️ Pemrosesan background via queue + monitoring status.
 - 🌐 API internal (JSON) yang dipakai front-end.
+- 🔒 **Isolasi per IP**: setiap pengunjung hanya bisa melihat, mengunduh, dan menghapus berkas miliknya sendiri.
 
 ## Kebutuhan
 
@@ -83,6 +84,16 @@ YTDLP_COOKIES=D:\path\ke\cookies.txt
 ```
 
 Jalankan `php artisan config:clear` setelah mengubah `.env`.
+
+### Isolasi per IP
+
+Setiap unduhan menyimpan IP pembuatnya (`downloads.ip_address`). Semua query daftar, statistik,
+dan feed difilter per IP, sedangkan route `status`, `file`, dan `destroy` menolak (404) bila IP
+pemanggil berbeda. Unduhan lama yang tidak memiliki IP tidak akan tampil ke siapa pun.
+
+Jika aplikasi berjalan di belakang reverse proxy / Cloudflare, atur *trusted proxies* pada
+middleware `TrustProxies` (lihat `bootstrap/app.php`) agar `$request->ip()` membaca IP asli
+pengunjung. Tanpa itu, semua pengunjung akan dianggap berasal dari IP proxy yang sama.
 
 ## Struktur Penting
 

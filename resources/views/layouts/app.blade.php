@@ -47,15 +47,8 @@
 
     <footer class="footer">
         <div class="container row">
-            <span>YTDownloader — Laravel 12 · yt-dlp · FFmpeg</span>
-            <span>
-                @if (! empty($ytdlpVersion))
-                    <i class="fa-solid fa-circle dot"></i> engine yt-dlp {{ $ytdlpVersion }}
-                @else
-                    <i class="fa-solid fa-circle-exclamation" style="color:var(--danger)"></i>
-                    <a href="{{ route('home') }}">engine belum terdeteksi</a>
-                @endif
-            </span>
+            <span>YTDownloader</span>
+            <span>Unduh video &amp; MP3 untuk penggunaan pribadi.</span>
         </div>
     </footer>
 

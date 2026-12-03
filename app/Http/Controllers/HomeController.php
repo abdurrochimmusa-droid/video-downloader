@@ -3,30 +3,20 @@
 namespace App\Http\Controllers;
 
 use App\Models\Download;
-use App\Services\YtDlpService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 
 class HomeController extends Controller
 {
-    public function index(YtDlpService $ytdlp)
+    public function index(Request $request)
     {
+        $ip = $request->ip();
+
         return view('home', [
-            'ytdlpVersion' => Cache::remember(
-                'ytdlp.version',
-                now()->addMinutes(10),
-                fn () => $ytdlp->version()
-            ),
-            'ffmpegOk' => Cache::remember(
-                'ytdlp.ffmpeg_ok',
-                now()->addMinutes(10),
-                fn () => $ytdlp->hasFfmpeg()
-            ),
-            'recent' => Download::latest()->take(8)->get(),
+            'recent' => Download::forIp($ip)->latest()->take(8)->get(),
             'stats' => [
-                'total' => Download::count(),
-                'completed' => Download::where('status', Download::STATUS_COMPLETED)->count(),
-                'active' => Download::whereIn('status', [
+                'total' => Download::forIp($ip)->count(),
+                'completed' => Download::forIp($ip)->where('status', Download::STATUS_COMPLETED)->count(),
+                'active' => Download::forIp($ip)->whereIn('status', [
                     Download::STATUS_QUEUED,
                     Download::STATUS_DOWNLOADING,
                     Download::STATUS_PROCESSING,
@@ -37,7 +27,7 @@ class HomeController extends Controller
 
     public function downloads(Request $request)
     {
-        $query = Download::latest();
+        $query = Download::forIp($request->ip())->latest();
 
         if ($status = $request->query('status')) {
             $query->where('status', $status);

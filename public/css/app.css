@@ -187,7 +187,7 @@ td.mono,
 
 .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
     align-items: start;
 }
@@ -208,59 +208,6 @@ td.mono,
     font-size: 16px;
     max-width: 52ch;
     margin: 20px 0 0;
-}
-
-/* Panel status mesin */
-.side-note {
-    border: 1px solid var(--ink);
-    background: var(--surface);
-    border-radius: var(--r);
-    padding: 18px;
-}
-
-.side-note h4 {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 14px;
-    font-weight: 500;
-}
-
-.side-note ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 11px;
-}
-
-.side-note li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13.5px;
-    color: var(--ink-2);
-}
-
-.side-note li i {
-    width: 16px;
-    text-align: center;
-    color: var(--ink);
-}
-
-.side-note li .ok {
-    color: var(--success);
-}
-
-.side-note li .off {
-    color: var(--danger);
-}
-
-.side-note li b {
-    font-weight: 600;
-    color: var(--ink);
 }
 
 /* --------------------------------------------------------------- Platform */
